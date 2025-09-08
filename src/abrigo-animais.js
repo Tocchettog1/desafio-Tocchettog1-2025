@@ -15,8 +15,27 @@ class AbrigoAnimais {
   encontraPessoas(brinquedosPessoa1, brinquedosPessoa2, ordemAnimais) {
   }
 
-  #validarESepararValores(string) {
-    const arrayDeValores = string.split(',');
+  #validarESepararValores(valores, colecaoValida) {
+    const arrayDeValores = valores.split(',').map(v => v.trim());
+    const arrayDeValoresUnicos = new Set(arrayDeValores);
+
+    if (!valores || typeof valores !== 'string')
+      return { erro: true, message: "Erro de string" };
+
+    if (arrayDeValores.length !== arrayDeValoresUnicos.size)
+      return { erro: true, message: "Erro de valores duplicados" };
+
+    for (const valor of arrayDeValores) {
+      const chave = colecaoValida instanceof Array ? valor : valor.toLowerCase();
+
+      const ehValido = colecaoValida instanceof Array ? colecaoValida.includes(chave) : colecaoValida[chave];
+
+      if (!ehValido)
+        return { erro: true, message: "Erro de valor inválido" };
+    }
+
+    return { valores: arrayDeValores };
+  }
   }
 }
 
