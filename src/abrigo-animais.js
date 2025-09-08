@@ -13,6 +13,39 @@ class AbrigoAnimais {
   #brinquedosValidos = ['RATO', 'BOLA', 'LASER', 'CAIXA', 'NOVELO', 'SKATE'];
 
   encontraPessoas(brinquedosPessoa1, brinquedosPessoa2, ordemAnimais) {
+    const pessoa1 = this.#validarESepararValores(brinquedosPessoa1, this.#brinquedosValidos);
+    const pessoa2 = this.#validarESepararValores(brinquedosPessoa2, this.#brinquedosValidos);
+    const animais = this.#validarESepararValores(ordemAnimais, this.#animaisValidos);
+
+    if (pessoa1.erro) return { erro: "Brinquedo inválido" };
+    if (pessoa2.erro) return { erro: "Brinquedo inválido" };
+    if (animais.erro) return { erro: "Animal inválido" };
+
+    const pessoa1Brinquedos = pessoa1.valores;
+    const pessoa2Brinquedos = pessoa2.valores;
+    const animaisDisponiveis = animais.valores;
+
+    let adocoesPessoa1 = 0;
+    let adocoesPessoa2 = 0;
+    const listaDeAdocoes = [];
+
+    for (const nomeAnimal of animaisDisponiveis) {
+      const animal = this.#animaisValidos[nomeAnimal.toLocaleLowerCase()];
+
+      const aceitaPessoa1 = this.#checarAdocao(animal, pessoa1Brinquedos, adocoesPessoa1);
+      const aceitaPessoa2 = this.#checarAdocao(animal, pessoa2Brinquedos, adocoesPessoa2);
+
+      const resultado = this.#determinarAdotante(animal.nome, aceitaPessoa1, aceitaPessoa2);
+
+      listaDeAdocoes.push(resultado.saida);
+
+      if (resultado.adotante === 1) adocoesPessoa1 ++;
+      if (resultado.adotante === 2) adocoesPessoa2 ++;
+    };
+
+    return {
+      lista: listaDeAdocoes.sort()
+    };
   }
 
   #validarESepararValores(valores, colecaoValida) {
