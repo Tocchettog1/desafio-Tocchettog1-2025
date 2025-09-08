@@ -36,6 +36,24 @@ class AbrigoAnimais {
 
     return { valores: arrayDeValores };
   }
+
+  #checarAdocao(animal, brinquedosPessoa, adocoesPessoa) {
+    if (adocoesPessoa >= 3) {
+      return false;
+    }
+
+    if (animal.nome === "Loco") {
+      return animal.brinquedos.every((brinquedo) => brinquedosPessoa.includes(brinquedo)) && adocoesPessoa > 0
+    }
+
+    let indiceBrinquedo = 0;
+    for (const brinquedo of brinquedosPessoa) {
+      if (indiceBrinquedo < animal.brinquedos.length && brinquedo === animal.brinquedos[indiceBrinquedo])
+        indiceBrinquedo ++;
+    }
+
+    return indiceBrinquedo === animal.brinquedos.length;
+  }
   }
 }
 
