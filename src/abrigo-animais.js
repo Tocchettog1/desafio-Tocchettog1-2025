@@ -54,6 +54,15 @@ class AbrigoAnimais {
 
     return indiceBrinquedo === animal.brinquedos.length;
   }
+
+  #determinarAdotante(nomeAnimal, aceitaPessoa1, aceitaPessoa2) {
+    if (aceitaPessoa1 && aceitaPessoa2) return { saida: `${nomeAnimal} - abrigo`, adotante: null };
+
+    else if (aceitaPessoa1) return { saida: `${nomeAnimal} - pessoa 1`, adotante: 1 };
+
+    else if (aceitaPessoa2) return { saida: `${nomeAnimal} - pessoa 2`, adotante: 2 };
+
+    else return { saida: `${nomeAnimal} - abrigo`, adotante: null };
   }
 }
 
